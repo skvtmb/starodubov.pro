@@ -43,7 +43,7 @@ socials:
 # Яндекс.Вебмастер: https://webmaster.yandex.ru → мета-тег yandex-verification
 yandexVerification: "c00294a2cd61c971"
 # Google Search Console: https://search.google.com/search-console → HTML-тег
-# googleVerification: "xxxxxxxxxxxxxxxx"
+googleVerification: "Uhf_EL8oTBinaBL2C2h8fpv1i6CHTWCOupwcE-gQ6r0"
 
 # Ключ IndexNow (файл static/<ключ>.txt) — деплой сам пингует поисковики
 indexNowKey: "43749e8f0f9f4b1db714c57794edf3c7"
