@@ -4,6 +4,7 @@ slug: "деплой-из-github-в-yandex-cloud-без-ключей-как-я-н
 date: 2026-11-15T14:00:00+03:00
 draft: false
 summary: "Как сайт на Hugo сам публикуется в Yandex Object Storage после слияния в main: GitHub Actions, федерация удостоверений вместо статических ключей, команды настройки и workflow целиком. Что это изменило в работе и почему такая схема безопаснее ключа в секретах."
+description: "Деплой сайта на Hugo из GitHub Actions в Yandex Object Storage через федерацию удостоверений, без статических ключей в секретах."
 categories: ["Технологии"]
 tags: ["self-hosted", "безопасность", "автоматизация"]
 cover:

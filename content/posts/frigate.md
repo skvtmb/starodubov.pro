@@ -4,6 +4,8 @@ date: 2025-02-14T00:00:00+03:00
 lastmod: 2026-11-01
 draft: false
 summary: "Развёртывание Frigate NVR на Yandex Cloud: NetBird VPN, Docker, отдельный диск для записей и доступ к домашним камерам."
+description: "Установка Frigate NVR на Yandex Cloud: Docker, отдельный диск для записей и доступ к домашним камерам через NetBird VPN. Пошаговый гайд."
+series: "home"
 categories: ["Технологии"]
 tags: ["сеть", "self-hosted"]
 cover:

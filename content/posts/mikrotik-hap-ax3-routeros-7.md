@@ -4,6 +4,8 @@ date: 2026-03-07T00:00:00+03:00
 lastmod: 2026-11-01
 draft: false
 summary: "Разбор рабочей конфигурации роутера MikroTik hAP ax3 на RouterOS 7: Wi‑Fi 6, DHCP, DoH, WireGuard, split-tunnel для AI и YouTube, BGP, firewall, скрипты и обслуживание."
+description: "Настройка MikroTik hAP ax3 на RouterOS 7 с нуля: Wi-Fi 6, DHCP, DoH, WireGuard, split-tunnel, BGP, firewall и скрипты. Разбор рабочего конфига."
+series: "net"
 categories: ["Технологии"]
 tags: ["сеть", "железо"]
 cover:

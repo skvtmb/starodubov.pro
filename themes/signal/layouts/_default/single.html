@@ -14,7 +14,7 @@
     </div>
     <div class="art-head">
       <h1 class="title">{{ .Title }}</h1>
-      {{ with .Description | default .Params.summary }}<p class="dek">{{ . }}</p>{{ end }}
+      {{ with .Params.summary | default .Description }}<p class="dek">{{ . }}</p>{{ end }}
       <div class="art-meta">
         <div class="au">
           <span class="av">{{ with $author.photo }}<img src="{{ partial "img-url.html" (dict "src" . "width" 96) }}" width="42" height="42" alt="" onerror="this.remove()">{{ else }}<span>{{ $author.avatarText | default "АА" }}</span>{{ end }}</span>
@@ -52,6 +52,20 @@
       {{ end }}
       {{ end }}
       {{ .Content }}
+      {{- with .Params.series }}
+      {{- $key := . }}
+      {{- $items := where (where site.RegularPages "Type" $blog) "Params.series" $key }}
+      {{- if gt (len $items) 1 }}
+      <nav class="art-series" aria-label="Серия статей">
+        <p class="art-series-title">Серия «{{ index site.Params.series $key | default $key }}»</p>
+        <ol>
+          {{- range $items.ByDate }}
+          <li>{{ if eq .Permalink $.Permalink }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+          {{- end }}
+        </ol>
+      </nav>
+      {{- end }}
+      {{- end }}
       {{ with .GetTerms "tags" }}
       <hr>
       <div class="art-tags">

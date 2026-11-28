@@ -54,3 +54,19 @@ outputFormats:
     notAlternative: true
 outputs:
   home: ["HTML", "RSS", "SearchIndex"]
+
+# «Читать дальше»: сначала статьи той же серии, потом по тегам; новые статьи тоже участвуют
+related:
+  includeNewer: true
+  threshold: 20
+  toLower: true
+  indices:
+    - name: series
+      weight: 120
+    - name: tags
+      weight: 80
+    - name: categories
+      weight: 20
+    - name: date
+      weight: 5
+      pattern: "2006"

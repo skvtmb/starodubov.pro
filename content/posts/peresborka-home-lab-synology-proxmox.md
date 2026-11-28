@@ -4,6 +4,8 @@ slug: "пересобрал-home-lab-данные-на-synology-сервисы-�
 date: 2026-11-17T18:00:00+03:00
 draft: false
 summary: "Почему я разделил домашний сервер на два узла: Synology DS925neo+ с зеркалом из WD Red Plus хранит файлы, мини-ПК GEEKOM на Proxmox держит сервисы. Что стало надёжнее, что пока хуже и что ещё не доделано."
+description: "Home lab на двух узлах: файлы на Synology DS925neo+ с зеркалом из WD Red Plus, сервисы на мини-ПК GEEKOM с Proxmox. Что стало лучше и что хуже."
+series: "home"
 categories: ["Технологии"]
 tags: ["железо", "self-hosted", "резервное копирование"]
 cover:

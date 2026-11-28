@@ -4,6 +4,8 @@ date: 2025-02-15T12:00:00+03:00
 lastmod: 2026-11-01
 draft: false
 summary: "Примеры настроек macOS через команды defaults write: Finder, Dock, скриншоты, клавиатура, трекпад и Mission Control. Готовый скрипт для применения."
+description: "Настройка macOS через defaults write: команды для Finder, Dock, скриншотов, клавиатуры, трекпада и Mission Control. Готовый скрипт."
+series: "mac"
 categories: ["Технологии"]
 tags: ["macos", "настройка", "терминал"]
 ---

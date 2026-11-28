@@ -4,6 +4,8 @@ date: 2025-02-14T12:00:00+03:00
 lastmod: 2026-11-01
 draft: false
 summary: "Как собрать удобное DevOps-окружение на базе Ghostty, tmux, zsh и Neovim с темой Gruvbox: от выбора инструментов до готового workflow."
+description: "Настройка Ghostty, tmux, zsh и Neovim с темой Gruvbox: выбор инструментов, конфигурации и готовый рабочий процесс в терминале."
+series: "mac"
 categories: ["Технологии"]
 tags: ["настройка", "терминал", "разработка"]
 cover:

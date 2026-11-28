@@ -416,6 +416,13 @@ main:focus{outline:none}
 .copy-status:empty{display:none}
 
 /* блок «обсудить статью» под текстом */
+/* ---- серия статей ---- */
+.art-series{margin-top:40px;padding:22px 28px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg-2);max-width:68ch}
+.art-series-title{margin:0 0 10px;font-size:var(--t-caption);font-weight:600;color:var(--muted);letter-spacing:.02em}
+.art-series ol{margin:0;padding-left:1.4em;font-size:var(--t-body-s);line-height:1.5}
+.art-series li{margin:6px 0;color:var(--muted)}
+.art-series li span[aria-current]{color:var(--ink);font-weight:600}
+@media (max-width:640px){.art-series{padding:18px 18px}}
 .art-discuss{margin-top:40px;padding:24px 28px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg-2);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:68ch}
 .art-discuss p{margin:0;color:var(--muted);font-size:var(--t-body-s)}
 
