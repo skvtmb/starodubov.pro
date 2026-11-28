@@ -1,7 +1,7 @@
 ---
 title: "Ghostty + tmux + Neovim: полная настройка окружения (Gruvbox)"
 date: 2025-02-14T12:00:00+03:00
-lastmod: 2026-11-01
+lastmod: 2026-11-29
 draft: false
 summary: "Как собрать удобное DevOps-окружение на базе Ghostty, tmux, zsh и Neovim с темой Gruvbox: от выбора инструментов до готового workflow."
 description: "Настройка Ghostty, tmux, zsh и Neovim с темой Gruvbox: выбор инструментов, конфигурации и готовый рабочий процесс в терминале."
@@ -57,14 +57,16 @@ brew install --cask ghostty font-jetbrains-mono-nerd-font
 Файл конфигурации:
 
 ```
-~/.config/ghostty/config
+~/.config/ghostty/config.ghostty
 ```
+
+С версии 1.2.3 основное имя файла `config.ghostty`. Старое имя `config` Ghostty по-прежнему читает.
 
 Создайте директорию и файл:
 
 ```bash
 mkdir -p ~/.config/ghostty
-nano ~/.config/ghostty/config
+nano ~/.config/ghostty/config.ghostty
 ```
 
 Пример конфига с темой Gruvbox:
@@ -154,7 +156,7 @@ bind r source-file ~/.tmux.conf \; display "reloaded"
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-Установка темы Powerlevel10k:
+Установка темы Powerlevel10k. Учтите, что сейчас автор поддерживает её в ограниченном режиме: тема работает, но новых возможностей ждать не стоит.
 
 ```bash
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
@@ -297,7 +299,7 @@ npm install -g pyright
 | **hrsh7th/nvim-cmp** | Движок автодополнения: показывает меню с вариантами. Сами варианты даёт источник: в этом конфиге только LSP (cmp-nvim-lsp), буфер и пути подключаются отдельными плагинами cmp-buffer и cmp-path. Включается через `cmp.setup()`. |
 | **hrsh7th/cmp-nvim-lsp** | Источник дополнений из LSP. Даёт nvim-cmp подсказки от языкового сервера (методы, переменные, аргументы). |
 | **nvim-lua/plenary.nvim** | Библиотека Lua для плагинов: асинхронные функции, утилиты. Нужна Telescope и многим другим плагинам как зависимость. |
-| **nvim-telescope/telescope.nvim** | Нечёткий поиск: по файлам, по тексту в проекте, по буферам. Своих привязок в конфиге выше нет: поиск файлов вызывается командой `:Telescope find_files`. Для поиска по тексту (`live_grep`) нужен ripgrep. Плагин закреплён на последнем релизе (`'tag': '*'`), как советуют авторы; нужен Neovim 0.11 или новее. |
+| **nvim-telescope/telescope.nvim** | Нечёткий поиск: по файлам, по тексту в проекте, по буферам. Своих привязок в конфиге выше нет: поиск файлов вызывается командой `:Telescope find_files`. Для поиска по тексту (`live_grep`) нужен ripgrep. Плагин закреплён на последнем релизе (`'tag': '*'`), как советуют авторы; нужен Neovim 0.11.7 или новее. |
 
 Итого: **vim-plug** ставит и грузит плагины, **gruvbox** даёт тему, **nvim-lspconfig** подключает LSP, **nvim-cmp** и **cmp-nvim-lsp** дают автодополнение из LSP, **plenary.nvim** нужен как зависимость, **telescope.nvim** даёт быструю навигация по файлам и тексту.
 
