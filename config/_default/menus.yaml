@@ -9,7 +9,7 @@ main:
     url: /фото/
     weight: 3
   - name: Обо мне
-    url: /добро-пожаловать-в-мой-блог/
+    url: /about/
     weight: 4
   - name: Материалы
     url: /материалы/

@@ -1,5 +1,6 @@
 ---
 title: "Деплой из GitHub в Yandex Cloud без ключей: как я настроил публикацию сайта"
+seoTitle: "Деплой из GitHub в Yandex Cloud без ключей"
 slug: "деплой-из-github-в-yandex-cloud-без-ключей-как-я-настроил-публикацию-сайта"
 date: 2026-11-15T14:00:00+03:00
 draft: false

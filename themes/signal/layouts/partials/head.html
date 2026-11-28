@@ -4,11 +4,13 @@
 {{- /* тема из переключателя применяется до отрисовки, чтобы не мигала */ -}}
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 
-{{- /* Title */ -}}
+{{- /* Title. seoTitle во front matter: короткий заголовок до 60 символов только для выдачи, без имени автора */ -}}
 {{ $sep := " · " }}
 {{- /* у страницы 404 Hugo даёт английский заголовок «404 Page not found» */ -}}
 {{ $title := cond (eq .Kind "404") "Страница не найдена" .Title }}
-<title>{{ if $isHome }}{{ site.Title }}{{ with site.Params.tagline }}{{ $sep }}{{ . }}{{ end }}{{ else }}{{ $title }}{{ $sep }}{{ site.Title }}{{ end }}</title>
+{{ $docTitle := printf "%s%s%s" $title $sep site.Title }}
+{{ with .Params.seoTitle }}{{ $docTitle = . }}{{ end }}
+<title>{{ if $isHome }}{{ site.Title }}{{ with site.Params.tagline }}{{ $sep }}{{ . }}{{ end }}{{ else }}{{ $docTitle }}{{ end }}</title>
 
 {{- /* SEO */ -}}
 {{ $desc := .Description | default .Summary | default site.Params.description }}
