@@ -12,6 +12,8 @@
 {{ $desc := .Description | default .Summary | default site.Params.description }}
 <meta name="description" content="{{ $desc | plainify | truncate 180 }}">
 <meta name="author" content="{{ site.Params.author.name | default site.Title }}">
+{{- /* тег или рубрика с одной статьёй: страница тонкая, в индекс не берём, но ссылки с неё учитываются */ -}}
+{{ if and (eq .Kind "term") (lt (len .Pages) 2) }}<meta name="robots" content="noindex, follow">{{ end }}
 
 {{- /* Подтверждение прав в панелях вебмастеров */ -}}
 {{ with site.Params.yandexVerification }}<meta name="yandex-verification" content="{{ . }}">{{ end }}
