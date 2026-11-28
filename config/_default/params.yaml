@@ -41,7 +41,7 @@ socials:
 
 # Подтверждение прав в вебмастерских (вставьте коды после добавления сайта):
 # Яндекс.Вебмастер: https://webmaster.yandex.ru → мета-тег yandex-verification
-# yandexVerification: "xxxxxxxxxxxxxxxx"
+yandexVerification: "c00294a2cd61c971"
 # Google Search Console: https://search.google.com/search-console → HTML-тег
 # googleVerification: "xxxxxxxxxxxxxxxx"
 
