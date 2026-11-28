@@ -185,7 +185,7 @@ cover: "/images/geekom-a5-cover.jpg"
 ## Полезные ссылки
 
 * [Официальная страница устройства](https://www.geekompc.com/geekom-a5-pro-mini-pc/)
-* [Обзор характеристик Ryzen в мини-ПК](https://www.amd.com/ru/products/ryzen-processors)
+* [Процессоры AMD Ryzen для ноутбуков и мини-ПК](https://www.amd.com/en/products/processors/laptop/ryzen.html)
 * [Официальный сайт GEEKOM](https://www.geekompc.com/)
 
 ---

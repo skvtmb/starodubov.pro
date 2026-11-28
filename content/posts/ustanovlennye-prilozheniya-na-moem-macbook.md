@@ -209,9 +209,9 @@ cover: "/images/macbook-apps-cover.jpg"
 ### Keynote, Pages, Numbers, Safari
 * **Установка через Homebrew**: ❌ Недоступно
 * **Установка через Mac App Store**:
-  * [Keynote](https://apps.apple.com/us/app/keynote/id409183694) (презентации)
-  * [Pages](https://apps.apple.com/us/app/pages/id409201541) (текстовый редактор)
-  * [Numbers](https://apps.apple.com/us/app/numbers/id409203825) (электронные таблицы)
+  * [Keynote](https://www.apple.com/keynote/) (презентации)
+  * [Pages](https://www.apple.com/pages/) (текстовый редактор)
+  * [Numbers](https://www.apple.com/numbers/) (электронные таблицы)
   * Safari встроен в macOS
 * **Описание**: Стандартный набор от Apple: Keynote для презентаций, Pages для текстов, Numbers для таблиц и браузер Safari.
 * **Официальный сайт**: [https://www.apple.com/](https://www.apple.com/)

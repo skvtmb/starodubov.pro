@@ -6,7 +6,9 @@
 
 {{- /* Title */ -}}
 {{ $sep := " · " }}
-<title>{{ if $isHome }}{{ site.Title }}{{ with site.Params.tagline }}{{ $sep }}{{ . }}{{ end }}{{ else }}{{ .Title }}{{ $sep }}{{ site.Title }}{{ end }}</title>
+{{- /* у страницы 404 Hugo даёт английский заголовок «404 Page not found» */ -}}
+{{ $title := cond (eq .Kind "404") "Страница не найдена" .Title }}
+<title>{{ if $isHome }}{{ site.Title }}{{ with site.Params.tagline }}{{ $sep }}{{ . }}{{ end }}{{ else }}{{ $title }}{{ $sep }}{{ site.Title }}{{ end }}</title>
 
 {{- /* SEO */ -}}
 {{ $desc := .Description | default .Summary | default site.Params.description }}
@@ -22,7 +24,7 @@
 
 {{- /* Open Graph */ -}}
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-<meta property="og:title" content="{{ if $isHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:title" content="{{ if $isHome }}{{ site.Title }}{{ else }}{{ $title }}{{ end }}">
 <meta property="og:description" content="{{ $desc | plainify | truncate 180 }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
