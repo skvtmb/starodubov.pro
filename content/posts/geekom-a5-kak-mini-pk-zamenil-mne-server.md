@@ -2,6 +2,8 @@
 title: "GEEKOM A5 Pro: как мини-ПК заменил мне сервер"
 slug: "geekom-a5-как-мини-пк-заменил-мне-сервер"
 date: 2025-01-11T00:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/geekom-a5-how-a-mini-pc-replaced-my-server/", "/geekom-a5-kak-mini-pk-zamenil-mne-server/", "/en/geekom-a5-kak-mini-pk-zamenil-mne-server/"]
 lastmod: 2026-11-01
 draft: false
 summary: "Как я заменил громоздкий домашний сервер на компактный GEEKOM A5 Pro и не прогадал: чем достал старый сервер, почему выбрал мини-ПК и как он показал себя в работе."

@@ -1,6 +1,8 @@
 ---
 title: "Anycubic Kobra 3: 3D‑принтер, который оказался полезнее, чем я ожидал"
 date: 2025-02-11T00:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/anycubic-kobra-3-a-3d-printer-that-turned-out-more-useful-than-i-expected/", "/anycubic-kobra-3-3d-printer-opyt-ispolzovaniya/", "/en/anycubic-kobra-3-3d-printer-opyt-ispolzovaniya/"]
 draft: false
 summary: "Купил 3D‑принтер попробовать, а он оказался очень полезным. Ящерки на день рождения, филамент, поломка датчика и ремонт за 300 рублей."
 description: "Опыт с 3D-принтером Anycubic Kobra 3: что печатаю, про филамент, как сломался датчик и как я починил его за 300 рублей."

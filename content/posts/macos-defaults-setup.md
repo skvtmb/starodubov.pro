@@ -1,6 +1,8 @@
 ---
 title: "macOS defaults: настройка системы через defaults write"
 date: 2025-02-15T12:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/macos-defaults-system-tuning-with-defaults-write/", "/macos-defaults-setup/", "/en/macos-defaults-setup/"]
 lastmod: 2026-11-01
 draft: false
 summary: "Примеры настроек macOS через команды defaults write: Finder, Dock, скриншоты, клавиатура, трекпад и Mission Control. Готовый скрипт для применения."

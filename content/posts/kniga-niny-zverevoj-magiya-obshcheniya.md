@@ -1,6 +1,8 @@
 ---
 title: "Книга Нины Зверевой Магия общения"
 date: 2025-01-11T00:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/nina-zverevas-book-the-magic-of-communication/", "/kniga-niny-zverevoj-magiya-obshcheniya/", "/en/kniga-niny-zverevoj-magiya-obshcheniya/"]
 lastmod: 2026-11-01
 draft: false
 summary: "Конспект книги Нины Зверевой «Магия общения. Этому можно научиться!»: зачем разговору цель, как понимать аудиторию, отвечать на неудобные вопросы и уложиться в «разговор в лифте»."

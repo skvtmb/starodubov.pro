@@ -1,6 +1,8 @@
 ---
 title: "Комплаенс в финтехе: мой опыт работы с нормативкой"
 date: 2025-01-11T00:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/fintech-compliance-my-experience-with-regulations/", "/komplaens-v-fintehe-moj-opyt-raboty-s-normativkoj/", "/en/komplaens-v-fintehe-moj-opyt-raboty-s-normativkoj/"]
 lastmod: 2026-11-01
 draft: false
 summary: "Как я разбирался с требованиями Банка России, ГОСТами и PCI DSS, и что из этого вышло"

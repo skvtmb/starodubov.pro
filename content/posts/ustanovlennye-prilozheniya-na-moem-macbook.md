@@ -1,6 +1,8 @@
 ---
 title: "Установленные приложения на моём MacBook"
 date: 2025-01-11T00:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/installed-applications-on-my-macbook/", "/ustanovlennye-prilozheniya-na-moem-macbook/", "/en/ustanovlennye-prilozheniya-na-moem-macbook/"]
 lastmod: 2026-11-01
 draft: false
 summary: "Что стоит у меня на MacBook: приложения с командами установки через Homebrew, короткими описаниями и ссылками на официальные сайты."

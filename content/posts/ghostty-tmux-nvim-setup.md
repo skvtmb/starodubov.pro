@@ -1,6 +1,8 @@
 ---
 title: "Ghostty + tmux + Neovim: полная настройка окружения (Gruvbox)"
 date: 2025-02-14T12:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/ghostty--tmux--neovim-full-environment-setup-gruvbox/", "/ghostty-tmux-nvim-setup/", "/en/ghostty-tmux-nvim-setup/"]
 lastmod: 2026-11-29
 draft: false
 summary: "Как собрать удобное DevOps-окружение на базе Ghostty, tmux, zsh и Neovim с темой Gruvbox: от выбора инструментов до готового workflow."

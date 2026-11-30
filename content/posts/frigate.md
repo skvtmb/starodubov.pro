@@ -1,6 +1,8 @@
 ---
 title: "Полный гайд: Установка Frigate на Yandex Cloud с NetBird"
 date: 2025-02-14T00:00:00+03:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/complete-guide-installing-frigate-on-yandex-cloud-with-netbird/", "/frigate/", "/en/frigate/"]
 lastmod: 2026-11-29
 draft: false
 summary: "Развёртывание Frigate NVR на Yandex Cloud: NetBird VPN, Docker, отдельный диск для записей и доступ к домашним камерам."

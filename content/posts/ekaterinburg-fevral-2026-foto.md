@@ -1,6 +1,8 @@
 ---
 title: "Екатеринбург в феврале: зимняя съёмка на Canon EOS R8 и RF 28mm"
 date: 2026-02-15T12:00:00+05:00
+# Прежние адреса: английская версия и ранние адреса по имени файла
+aliases: ["/en/yekaterinburg-in-february-winter-photography-with-canon-eos-r8-and-rf-28mm/", "/ekaterinburg-fevral-2026-foto/", "/en/ekaterinburg-fevral-2026-foto/"]
 lastmod: 2026-11-01
 draft: false
 summary: "Два зимних дня в Екатеринбурге с Canon EOS R8 и объективом RF 28mm: Плотинка, уличный арт, Ельцин Центр, замёрзший пруд и Храм на Крови (с заметками о съёмке)."

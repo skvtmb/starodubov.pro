@@ -4,5 +4,5 @@ description: "Рубрики и теги блога на одной страни
 url: "/темы/"
 layout: "topics"
 # Прежние списки рубрик и тегов ведут сюда
-aliases: ["/categories/", "/tags/"]
+aliases: ["/categories/", "/tags/", "/en/categories/", "/en/tags/"]
 ---

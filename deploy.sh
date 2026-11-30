@@ -163,13 +163,23 @@ stub_tpl = ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
             '<link rel="canonical" href="{u}"><title>Перенаправление</title></head>'
             '<body><a href="{u}">Страница переехала</a></body></html>')
 stub_keys = ['en/index.html']
+stub_target = {}
+alias_re = re.compile(r'http-equiv="?refresh"? content="0; url=([^"]+)"')
 for root, _, files in walk_public():
     if 'index.html' in files:
         rel = nfc(os.path.relpath(root, 'public'))
-        stub_keys.append('ru/index.html' if rel == '.' else f'ru/{rel}/index.html')
+        if rel == 'en' or rel.startswith('en/'):
+            continue  # алиасы старой английской версии собирает Hugo
+        key = 'ru/index.html' if rel == '.' else f'ru/{rel}/index.html'
+        stub_keys.append(key)
+        # если страница сама алиас Hugo, ведём сразу на конечный адрес, без цепочки
+        with open(os.path.join(root, 'index.html'), encoding='utf-8', errors='replace') as fh:
+            m = alias_re.search(fh.read(2048))
+        if m:
+            stub_target[key] = html.unescape(m.group(1))
 for i, key in enumerate(stub_keys):
     target = key[3:-len('index.html')].lstrip('/')
-    body = stub_tpl.format(u=html.escape(f'{SITE}/{target}', quote=True))
+    body = stub_tpl.format(u=html.escape(stub_target.get(key, f'{SITE}/{target}'), quote=True))
     if remote.get(key) == hashlib.md5(body.encode()).hexdigest():
         skipped += 1
         continue
