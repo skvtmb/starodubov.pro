@@ -1001,6 +1001,42 @@ def cover_finder_grid():
     c.save("finder-grid-cover.jpg")
 
 
+def cover_synology_nov():
+    c = Canvas()
+    c.layout([], "Обновления DSM", "за ноябрь 2026",
+             "Synology закрыла две уязвимости с CVSS 9.8:",
+             "что исправлено и какие сборки ставить", head=84)
+    c.line([(1030, 640), (1560, 640)], LINE, 3)
+    # NAS на четыре отсека, два диска
+    c.rrect(1060, 380, 1230, 620, (30, 34, 42), outline=(84, 92, 108), width=4, r=14)
+    for i in range(4):
+        x = 1076 + i * 38
+        filled = i < 2
+        c.rrect(x, 400, x + 30, 560, (52, 58, 70) if filled else (40, 45, 54),
+                outline=(70, 78, 92), width=3, r=6)
+        if filled:
+            c.blob(x + 15, 544, 5, 5, ACC)
+    c.blob(1210, 596, 6, 6, ACC)
+    c.label(1116, 660, "DSM", (50, 52, 56), 20)
+    # жучок-уязвимость, перечёркнутый
+    bx, by = 1150, 250
+    c.blob(bx, by, 40, 30, CORAL, outline=(150, 60, 50), width=4)
+    c.blob(bx - 44, by, 14, 14, (150, 60, 50))
+    for dy in (-18, 0, 18):
+        c.line([(bx - 20, by + dy), (bx - 52, by + dy + 14)], (150, 60, 50), 4, amp=0.3)
+        c.line([(bx + 20, by + dy), (bx + 52, by + dy + 14)], (150, 60, 50), 4, amp=0.3)
+    c.line([(bx - 70, by + 50), (bx + 70, by - 50)], INK, 7, amp=0.4)
+    c.label(bx - 34, by + 58, "CVSS 9.8", (150, 60, 50), 18)
+    # стрелка обновления от сборки к NAS
+    c.rrect(1340, 220, 1540, 300, PAPER, outline=(170, 172, 166), width=4, r=12)
+    c.label(1364, 246, "7.4.1-90080-2", (40, 40, 44), 18)
+    c.arrow(1400, 310, 1250, 430, ACC, 6)
+    # щит с галочкой
+    c.poly([(1340, 420), (1470, 420), (1470, 540), (1405, 610), (1340, 540)], (20, 34, 26), outline=ACC, width=5)
+    c.line([(1372, 515), (1396, 545), (1440, 476)], ACC, 8, amp=1.0)
+    c.save("synology-dsm-nov-2026-cover.jpg")
+
+
 if __name__ == "__main__":
     import sys
     prepare_fonts()
@@ -1008,7 +1044,7 @@ if __name__ == "__main__":
               cover_risk, cover_openclaw, cover_sprut, cover_biometria, cover_research, cover_jedi,
               cover_vault, cover_monitoring, cover_fintech, cover_laws, cover_openclaw_month,
               cover_wd60, cover_ted, cover_welcome, cover_cmr_smr, cover_gh_deploy, cover_homelab,
-              cover_ssh_keys, cover_finder_grid, cover_biometria_kniga)
+              cover_ssh_keys, cover_finder_grid, cover_biometria_kniga, cover_synology_nov)
     wanted = sys.argv[1:]                # напр.: make_covers.py openclaw
     for fn in scenes:
         if not wanted or any(w in fn.__name__ for w in wanted):
