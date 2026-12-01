@@ -29,3 +29,35 @@
     </div>
   </div>
 </footer>
+{{ with site.Params.yandexMetrikaID }}
+<div class="consent" id="consent" role="region" aria-label="Согласие на cookie" hidden>
+  <p>Сайт использует Яндекс Метрику: она ставит cookie и собирает статистику посещений, включая клики и прокрутку. Метрика включится, только если вы согласитесь. <a href="{{ "/privacy/" | relLangURL }}">Подробнее</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn-pri" data-consent="yes">Согласен</button>
+    <button type="button" class="btn-sec" data-consent="no">Отказаться</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('consent');
+  var choice = null;
+  try { choice = localStorage.getItem('cookie-consent'); } catch (e) {}
+  if (!choice) box.hidden = false;
+  box.addEventListener('click', function (e) {
+    var v = e.target.getAttribute && e.target.getAttribute('data-consent');
+    if (!v) return;
+    try { localStorage.setItem('cookie-consent', v); } catch (err) {}
+    box.hidden = true;
+    if (v === 'yes' && window.ymLoad) window.ymLoad();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-consent-reset]');
+    if (!t) return;
+    e.preventDefault();
+    try { localStorage.removeItem('cookie-consent'); } catch (err) {}
+    box.hidden = false;
+    box.querySelector('button').focus();
+  });
+})();
+</script>
+{{ end }}

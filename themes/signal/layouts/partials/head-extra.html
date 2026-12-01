@@ -7,8 +7,11 @@
 <script data-page-id="{{ . }}" src="https://yandex.ru/ads/system/ap-loader.js" async></script>
 {{ end }}
 {{ with site.Params.yandexMetrikaID }}
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
+<!-- Yandex.Metrika counter: грузится только после согласия посетителя (баннер в footer.html, ключ localStorage cookie-consent) -->
+<script>
+window.ymLoad = function () {
+    if (window.__ymLoaded) return;
+    window.__ymLoaded = true;
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
@@ -17,7 +20,8 @@
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id={{ . }}', 'ym');
 
     ym({{ . }}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+};
+try { if (localStorage.getItem('cookie-consent') === 'yes') window.ymLoad(); } catch (e) {}
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/{{ . }}" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 <!-- /Yandex.Metrika counter -->
 {{ end }}

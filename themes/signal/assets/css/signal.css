@@ -181,7 +181,7 @@ section{position:relative}
 .crumbs a:hover{color:var(--acc)}
 .crumbs .sep{opacity:.5}
 .art-head{position:relative;padding:26px 0 46px}
-h1.title{font-family:var(--disp);font-weight:700;font-size:var(--t-headline);line-height:1.02;letter-spacing:-.025em;margin:22px 0 0;max-width:20ch}
+h1.title{font-family:var(--disp);font-weight:700;font-size:var(--t-headline);line-height:1.02;letter-spacing:-.025em;margin:22px 0 0;max-width:20ch;overflow-wrap:break-word;hyphens:auto}
 .dek{font-size:var(--t-lede);color:var(--muted);line-height:1.45;margin-top:22px;max-width:62ch}
 .art-meta{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
 .au{display:flex;align-items:center;gap:12px}
@@ -265,6 +265,15 @@ footer.site{border-top:1px solid var(--line);margin-top:64px;padding:54px 0 40px
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:46px;padding-top:24px;border-top:1px solid var(--line-2);color:var(--faint);font-size:var(--t-small)}
 .foot-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
 .foot-bottom a:hover{color:var(--muted)}
+/* ---- баннер согласия на cookie ---- */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:70;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 12px 32px rgba(0,0,0,.16);padding:16px 18px;color:var(--muted);font-size:var(--t-small);line-height:1.5}
+.consent[hidden]{display:none}
+.consent p{margin:0}
+.consent a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.consent-actions{display:flex;gap:8px;flex-shrink:0}
+.consent-actions .btn-pri,.consent-actions .btn-sec{padding:10px 16px;cursor:pointer;font-family:inherit}
+.consent-actions .btn-sec{background:transparent}
+@media (max-width:640px){.consent{flex-direction:column;align-items:stretch;gap:12px}.consent-actions>*{flex:1;justify-content:center}}
 
 /* ---- gallery ---- */
 .gal-intro{max-width:62ch;color:var(--muted);font-size:var(--t-body);line-height:1.7;margin:0 0 36px}
