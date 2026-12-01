@@ -70,3 +70,8 @@ related:
     - name: date
       weight: 5
       pattern: "2006"
+
+# Встроенные ролики YouTube грузятся с youtube-nocookie.com (см. /privacy/)
+privacy:
+  youTube:
+    privacyEnhanced: true

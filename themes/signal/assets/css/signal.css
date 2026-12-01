@@ -263,6 +263,8 @@ footer.site{border-top:1px solid var(--line);margin-top:64px;padding:54px 0 40px
 .foot a{display:block;color:var(--muted);font-size:var(--t-ui);padding:5px 0;transition:color .15s}
 .foot a:hover{color:var(--acc)}
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:46px;padding-top:24px;border-top:1px solid var(--line-2);color:var(--faint);font-size:var(--t-small)}
+.foot-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.foot-bottom a:hover{color:var(--muted)}
 
 /* ---- gallery ---- */
 .gal-intro{max-width:62ch;color:var(--muted);font-size:var(--t-body);line-height:1.7;margin:0 0 36px}

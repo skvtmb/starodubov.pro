@@ -25,6 +25,7 @@
     <div class="foot-bottom">
       <span>{{ site.Params.copyright | default (printf "© %d %s" now.Year site.Title) }}</span>
       {{ with site.Params.footerTag }}<span class="mono">{{ . }}</span>{{ end }}
+      <a href="{{ "/privacy/" | relLangURL }}">Cookie и конфиденциальность</a>
     </div>
   </div>
 </footer>
