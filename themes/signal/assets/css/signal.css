@@ -89,7 +89,8 @@ header.site{position:sticky;top:0;z-index:50;background:var(--head-bg);backdrop-
 .brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:600;font-size:var(--t-body-s);letter-spacing:-.01em}
 .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-family:var(--disp);font-size:var(--t-label);font-weight:700;color:var(--on-acc);background:var(--acc)}
 .navlinks{display:flex;gap:28px;margin-left:8px}
-.navlinks a{font-size:var(--t-ui);color:var(--muted);font-weight:500;transition:color .15s}
+.navlinks a{font-size:var(--t-ui);color:var(--muted);font-weight:500;transition:color .15s;white-space:nowrap}
+@media (max-width:1180px) and (min-width:641px){.navlinks{gap:18px}}
 .navlinks a:hover,.navlinks a.active{color:var(--ink)}
 .nav-r{margin-left:auto;display:flex;align-items:center;gap:14px}
 .cta-sm{background:var(--acc);color:var(--on-acc);font-weight:700;font-size:var(--t-ui);padding:9px 16px;border-radius:var(--r-cta);transition:transform .15s;white-space:nowrap}
@@ -139,13 +140,40 @@ section{position:relative}
 .fact span{color:var(--faint)}
 .fact b{font-weight:600}
 
-/* ---- sections nav (rooms) ---- */
-.rooms{border-top:1px solid var(--line-2)}
-.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:56px}
-.room{border:1px solid var(--line);border-radius:var(--r-card);padding:24px 22px 26px;background:var(--bg-2);transition:transform .15s,border-color .15s;display:block}
-.room:hover{transform:translateY(-3px);border-color:var(--acc)}
-.room h3{font-family:var(--disp);font-weight:600;font-size:var(--t-h3);margin:0 0 8px}
-.room p{color:var(--faint);font-size:var(--t-small);line-height:1.5}
+/* ---- book band & audience routes (home) ---- */
+.book-band{padding:40px 0 8px}
+.book-card{display:flex;align-items:center;gap:28px;padding:24px 28px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--panel);transition:border-color .15s}
+.book-card:hover{border-color:var(--acc)}
+.book-cover{flex:none;width:92px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--bg-2)}
+.book-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.book-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.book-label{color:var(--acc);font-weight:600;font-size:var(--t-small)}
+.book-title{font-family:var(--disp);font-weight:600;font-size:var(--t-h3);line-height:1.25;color:var(--ink);text-wrap:balance}
+.book-text{color:var(--muted);font-size:var(--t-small);line-height:1.55}
+.book-cta{flex:none;color:var(--acc);font-weight:600;font-size:var(--t-ui);white-space:nowrap}
+.sec-more{display:none;margin-top:22px}
+.sec-more a{color:var(--acc);font-weight:600}
+.routes{border-top:1px solid var(--line-2);margin-top:56px}
+.route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:56px}
+.route{border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg-2);padding:24px 22px;display:flex;flex-direction:column}
+.route-who{color:var(--acc);font-weight:600;font-size:var(--t-small);margin:0 0 6px}
+.route h3{font-family:var(--disp);font-weight:600;font-size:var(--t-h3);line-height:1.2;margin:0 0 8px}
+.route h3 a{color:var(--ink)}
+.route h3 a:hover{color:var(--acc)}
+.route-desc{color:var(--faint);font-size:var(--t-small);line-height:1.5;margin:0 0 14px}
+.route ul{list-style:none;margin:0 0 16px;padding:0}
+.route li{border-top:1px solid var(--line-2)}
+.route li a{display:block;padding:11px 0;font-size:var(--t-small);line-height:1.4;font-weight:500;color:var(--ink)}
+.route li a:hover{color:var(--acc)}
+.route-all{margin-top:auto;color:var(--acc);font-weight:600;font-size:var(--t-small)}
+@media (max-width:1000px){.route-grid{grid-template-columns:1fr 1fr}.sec-more{display:block}}
+@media (max-width:640px){
+  .book-card{flex-wrap:wrap;align-items:flex-start;gap:16px 20px;padding:20px}
+  .book-cover{width:72px}
+  .book-body{flex:1 1 200px}
+  .book-title{font-size:var(--t-body)}
+  .route-grid{grid-template-columns:1fr}
+}
 
 /* ---- post cards (shared) ---- */
 .posts{border-top:1px solid var(--line-2)}
@@ -348,7 +376,6 @@ body.lb-open{overflow:hidden}
   .hero-in{grid-template-columns:1fr;gap:38px;padding-top:60px;padding-bottom:64px}
   .portrait-card{max-width:380px}
   .about-grid{grid-template-columns:1fr;gap:28px}
-  .room-grid{grid-template-columns:repeat(2,1fr)}
   .post-grid{grid-template-columns:1fr 1fr}
   .album-grid{grid-template-columns:1fr}
   .gal-grid{grid-template-columns:1fr 1fr}
@@ -373,7 +400,6 @@ body.lb-open{overflow:hidden}
   .hero-cta .btn-pri,.hero-cta .btn-sec{flex:1;justify-content:center;text-align:center;white-space:nowrap;padding-left:14px;padding-right:14px}
   .meta-row{gap:8px}
   .sec-head{flex-wrap:wrap;padding:48px 0 22px}
-  .room-grid{grid-template-columns:1fr}
   .post-grid{grid-template-columns:1fr}
   .gal-grid{grid-template-columns:1fr}
   .gal-cap{opacity:1;transform:none}

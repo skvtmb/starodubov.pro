@@ -30,6 +30,61 @@
   </div>
 </section>
 
+{{ with $p.book }}{{ with site.GetPage .page }}{{ $c := partial "cover.html" . }}
+<section class="book-band">
+  <div class="wrap">
+    <a class="book-card" href="{{ .RelPermalink }}">
+      {{ with $p.book.image | default $c.src }}<span class="book-cover">{{ partial "img.html" (dict "src" . "alt" "" "role" "card") }}</span>{{ end }}
+      <span class="book-body">
+        <span class="book-label">{{ $p.book.label }}</span>
+        <span class="book-title">{{ $p.book.title }}</span>
+        {{ with $p.book.text }}<span class="book-text">{{ . }}</span>{{ end }}
+      </span>
+      <span class="book-cta">{{ $p.book.cta | default "Подробнее" }} →</span>
+    </a>
+  </div>
+</section>
+{{ end }}{{ end }}
+
+{{ $posts := where site.RegularPages "Type" (site.Params.blogSection | default "posts") }}
+{{ with $posts }}
+<section class="posts" id="posts">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Свежие статьи</h2>
+      <a class="sec-sub" href="{{ (printf "/%s/" (site.Params.blogSection | default "posts")) | relLangURL }}">Все статьи</a>
+    </div>
+    <div class="post-grid">
+      {{ range first 6 . }}{{ partial "post-card.html" . }}{{ end }}
+    </div>
+    <p class="sec-more"><a href="{{ (printf "/%s/" (site.Params.blogSection | default "posts")) | relLangURL }}">Все статьи →</a></p>
+  </div>
+</section>
+{{ end }}
+
+{{ with $p.routes }}
+<section class="routes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Разделы сайта</h2>
+    </div>
+    <div class="route-grid">
+      {{ range . }}
+      <div class="route">
+        <p class="route-who">{{ .who }}</p>
+        <h3><a href="{{ .all | relLangURL }}">{{ .title }}</a></h3>
+        <p class="route-desc">{{ .desc }}</p>
+        <ul>
+          {{ range .posts }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+        </ul>
+        <a class="route-all" href="{{ .all | relLangURL }}">Весь раздел →</a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
 {{ if $about }}
 <section class="about">
   <div class="wrap">
@@ -45,39 +100,6 @@
         {{ range . }}<div class="fact"><span>{{ .k }}</span><b>{{ .v }}</b></div>{{ end }}
       </div>
       {{ end }}
-    </div>
-  </div>
-</section>
-{{ end }}
-
-{{ with $p.rooms }}
-<section class="rooms">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title">Разделы сайта</h2>
-    </div>
-    <div class="room-grid">
-      {{ range . }}
-      <a class="room" href="{{ .url | relLangURL }}">
-        <h3>{{ .title }}</h3>
-        <p>{{ .desc }}</p>
-      </a>
-      {{ end }}
-    </div>
-  </div>
-</section>
-{{ end }}
-
-{{ $posts := where site.RegularPages "Type" (site.Params.blogSection | default "posts") }}
-{{ with $posts }}
-<section class="posts" id="posts">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="sec-title">Свежие статьи</h2>
-      <a class="sec-sub" href="{{ (printf "/%s/" (site.Params.blogSection | default "posts")) | relLangURL }}">Все статьи</a>
-    </div>
-    <div class="post-grid">
-      {{ range first 3 . }}{{ partial "post-card.html" . }}{{ end }}
     </div>
   </div>
 </section>

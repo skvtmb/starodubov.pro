@@ -57,8 +57,37 @@ about:
     - { k: "Фокус", v: "Финтех · PII · платежи" }
     - { k: "Локация", v: "Москва" }
 
-rooms:
-  - { slug: "/posts", title: "Блог", desc: "Заметки про ИБ, финтех, технологии и фотографию", url: "/posts/" }
-  - { slug: "/фото", title: "Фото", desc: "Галерея: городские серии и поездки на Canon EOS R8", url: "/фото/" }
-  - { slug: "/темы", title: "Темы", desc: "Рубрики и теги на одной странице", url: "/темы/" }
+book:
+  page: "posts/kniga-bezopasnost-biometricheskoj-identifikacii.md"
+  image: "/images/biometriya-kniga/oblozhka-knigi.jpg"
+  label: "Новое · ноябрь 2026"
+  title: "Вышла книга «Обеспечение информационной безопасности при проведении биометрической идентификации и аутентификации»"
+  text: "Учебное пособие для вузов, 268 страниц. В него вошёл мой опыт работы в Банке России: участие в принятии 572-ФЗ и подготовка нормативки к нему."
+  cta: "Подробнее о книге"
+
+routes:
+  - who: "Коллегам по ИБ"
+    title: "Безопасность и комплаенс"
+    desc: "Законодательство, требования регуляторов, финтех и ИИ в работе безопасника."
+    all: "/categories/информационная-безопасность/"
+    posts:
+      - "posts/izmeneniya-zakonodatelstva-ib-2026.md"
+      - "posts/bezopasnost-open-api-banki.md"
+      - "posts/komplaens-v-fintehe-moj-opyt-raboty-s-normativkoj.md"
+  - who: "Студентам и учёным"
+    title: "Наука и преподавание"
+    desc: "Биометрия, исследования, книга и учебное пособие."
+    all: "/tags/преподавание/"
+    posts:
+      - "posts/kniga-bezopasnost-biometricheskoj-identifikacii.md"
+      - "posts/biometriya-uchebnoe-posobie.md"
+      - "posts/moi-issledovaniya-2026.md"
+  - who: "Тем, у кого сервер дома"
+    title: "Домашняя лаборатория"
+    desc: "NAS, Proxmox, сеть, резервные копии и домашние ИИ-агенты."
+    all: "/tags/self-hosted/"
+    posts:
+      - "posts/peresborka-home-lab-synology-proxmox.md"
+      - "posts/mikrotik-hap-ax3-routeros-7.md"
+      - "posts/openclaw-mesyac-spustya-nastrojka-i-sboi.md"
 ---
