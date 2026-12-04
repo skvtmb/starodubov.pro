@@ -6,7 +6,7 @@
 <section class="hero">
   <div class="wrap hero-in">
     <div>
-      <h1 class="name">{{ range $i, $line := $hero.nameLines }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</h1>
+      <h1 class="name">{{ range $i, $line := $hero.nameLines }}{{ if $i }} <br>{{ end }}{{ $line }}{{ end }}</h1>
       {{ with $hero.roleHTML }}<p class="role">{{ . | safeHTML }}</p>{{ end }}
       {{ with $hero.chips }}<p class="hero-facts">{{ delimit . " ·\u00a0" }}</p>{{ end }}
       {{ with $hero.topics }}<p class="hero-topics">{{ delimit . " ·\u00a0" }}</p>{{ end }}
@@ -34,7 +34,7 @@
 <section class="book-band">
   <div class="wrap">
     <a class="book-card" href="{{ .RelPermalink }}">
-      {{ with $p.book.image | default $c.src }}<span class="book-cover">{{ partial "img.html" (dict "src" . "alt" "" "role" "card") }}</span>{{ end }}
+      {{ with $p.book.image | default $c.src }}<span class="book-cover">{{ partial "img.html" (dict "src" . "alt" "" "role" "thumb") }}</span>{{ end }}
       <span class="book-body">
         <span class="book-label">{{ $p.book.label }}</span>
         <span class="book-title">{{ $p.book.title }}</span>

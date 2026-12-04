@@ -5,7 +5,7 @@
     partial "img.html" (dict
       "src"   "/images/…"   путь как в Markdown/front matter (файл ищется в assets/, иначе отдаётся как есть)
       "alt"   "…"           обязательный по смыслу; пустая строка — для декоративных
-      "role"  "inline|cover|card|gallery"   (по умолчанию inline)
+      "role"  "inline|cover|card|thumb|gallery"   (по умолчанию inline)
       "title" "…"           необязательно, всплывающая подсказка
       "class" "…"           необязательно
       "eager" true          необязательно: первый экран, без lazy и с fetchpriority=high
@@ -21,6 +21,7 @@
   "inline"  (dict "widths" (slice 800 1400) "q" 80 "sizes" "(max-width: 860px) 100vw, 760px" "eager" false)
   "cover"   (dict "widths" (slice 700 1400) "q" 82 "sizes" "(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(100vw - 64px), 752px" "eager" true)
   "card"    (dict "widths" (slice 480 800) "q" 80 "sizes" "(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) 45vw, 360px" "eager" false)
+  "thumb"   (dict "widths" (slice 200 400) "q" 80 "sizes" "(max-width: 640px) 72px, 92px" "eager" false)
   "gallery" (dict "widths" (slice 900 1600) "q" 82 "sizes" "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" "eager" false)
 -}}
 {{- $role := index $roles (.role | default "inline") | default (index $roles "inline") -}}
