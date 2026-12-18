@@ -78,6 +78,7 @@ def walk_public():
 
 BUCKET = os.environ['BUCKET']
 SITE = 'https://starodubov.pro'
+MAINTENANCE = os.path.isfile('maintenance/enabled')
 
 CONTENT_TYPES = {
     '.html': 'text/html; charset=utf-8', '.css': 'text/css',
@@ -94,6 +95,8 @@ def content_type(path):
     return CONTENT_TYPES.get(os.path.splitext(path)[1].lower(), 'application/octet-stream')
 
 def cache_control(path):
+    if MAINTENANCE:
+        return 'no-store'
     ext = os.path.splitext(path)[1].lower()
     # CSS/JS фингерпринтятся Hugo — можно кэшировать навсегда
     if ext in ('.css', '.js'):
@@ -136,7 +139,7 @@ def put(args):
     key, body = args
     cmd = ['yc', 'storage', 's3api', 'put-object', '--bucket', BUCKET,
            '--key', key, '--body', body,
-           '--content-type', content_type(key),
+           '--content-type', content_type(body if MAINTENANCE else key),
            '--cache-control', cache_control(key)]
     r = subprocess.run(cmd, capture_output=True)
     return key, r.returncode == 0
@@ -144,6 +147,29 @@ def put(args):
 print('Получаю список объектов бакета...')
 remote = list_remote()
 print(f'В бакете объектов: {len(remote)}')
+
+if MAINTENANCE:
+    # Закрываем и старые адреса, которых уже нет в сборке Hugo.
+    with tempfile.TemporaryDirectory() as tmp:
+        empty = os.path.join(tmp, 'empty.json')
+        with open(empty, 'w') as f:
+            f.write('[]')
+        bodies = {'.html': 'maintenance/index.html', '.xml': 'maintenance/index.html',
+                  '.json': empty}
+        keys = ['index.html', '404.html', 'about/index.html', 'search.json']
+        keys += sorted(set(remote) - set(keys))
+        jobs = []
+        for key in keys:
+            body = bodies.get(os.path.splitext(key)[1])
+            if body and remote.get(key) != md5_file(body):
+                jobs.append((key, body))
+        print(f'Сайт в разработке. К замене {len(jobs)} объектов, без удаления.', flush=True)
+        if os.environ['DRY_RUN'] != 'true':
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                failed = [key for key, ok in ex.map(put, jobs) if not ok]
+            if failed:
+                sys.exit(f'Ошибки загрузки: {failed}')
+    sys.exit(0)
 
 # 1) файлы сайта из public/
 jobs, skipped = [], 0

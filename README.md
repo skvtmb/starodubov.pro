@@ -42,12 +42,12 @@ index `index.html`, ошибки `404.html`). Нужны Hugo и настрое�
 
 ### Режим «сайт в разработке»
 
-```bash
-yc storage s3 rm s3://starodubov.pro --recursive
-yc storage s3api put-object --bucket starodubov.pro --key index.html \
-  --body maintenance/index.html --content-type "text/html; charset=utf-8"
-yc storage s3api put-object --bucket starodubov.pro --key 404.html \
-  --body maintenance/index.html --content-type "text/html; charset=utf-8"
-```
+Пока в проекте есть файл `maintenance/enabled`, команда `./deploy.sh`
+показывает `maintenance/index.html` по всем адресам страниц, включая старые
+ссылки, RSS и карту сайта. Поисковый индекс временно пуст. Скрипт сохраняет
+изображения и другие ресурсы, пропускает удаление объектов и вызов IndexNow.
 
-Вернуть сайт: `./deploy.sh` (перезапишет и `index.html`, и `404.html`).
+Чтобы закрыть сайт, создайте файл `touch maintenance/enabled`. Чтобы открыть,
+удалите этот файл. Перед публикацией проверьте список изменений командой
+`./deploy.sh --dry-run`, затем запустите `./deploy.sh`. Для автопубликации
+сохраните изменение режима в Git.
